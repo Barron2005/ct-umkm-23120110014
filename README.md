@@ -1,4 +1,4 @@
-# `<isi: nama UMKM>`: `<isi: judul singkat solusi, misalnya "Tiket Servis Digital">`
+# `Toko kelontong`: `Pencatatan stok`
 
 > [!IMPORTANT]
 > **Isi saat kickoff, lalu jadikan commit pertama kamu.** Bagian yang wajib terisi di commit pertama: **1. Identitas**, **2. Kasus**, dan **3. Data lapangan** (kolom "Rencana" saja). Hapus setiap teks `<isi: ...>` seutuhnya (termasuk tanda `< >`), lalu tulis isianmu sendiri di tempatnya. Bagian lain diisi bertahap sesuai minggu di **Timeline**.
@@ -11,8 +11,8 @@ Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membuka
 
 | | |
 |---|---|
-| NIM | `<isi: NIM>` |
-| Nama panggilan (opsional) | `<isi: boleh dikosongkan>` |
+| NIM | `23120110014` |
+| Nama panggilan (opsional) | `Wildan Barron` |
 | Repo | `https://github.com/Barron2005/ct-umkm-23120110014` |
 
 ## 2. Kasus
@@ -21,24 +21,22 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 | | |
 |---|---|
-| Nomor kasus | `<isi: nomor>` |
-| Jenis UMKM | `<isi: jenis UMKM dari bank kasus>` |
-| Kelompok kasus | `<isi: misalnya Antrean & status order>` |
-| Masalah utama (bank kasus) | `<isi: salin persis>` |
-| Masalah utama (kalimatku) | `<isi: satu kalimat yang menyebut siapa yang rugi dan kapan masalah itu terjadi>` |
-| Tantangan Bonus | `<isi: salin dari bank kasus>` |
+| Nomor kasus | `3` |
+| Jenis UMKM | `Toko Kelontong` |
+| Kelompok kasus | `Stok & inventori` |
+| Masalah utama (bank kasus) | `Stok habis tanpa disadari, pembeli kecewa` |
+| Masalah utama (kalimatku) | `Pemilik toko kelontong dan pembeli sama-sama rugi saat stok barang habis tanpa disadari, karena pembeli datang dan barangnya kosong lalu kecewa` |
+| Tantangan Bonus | `Saran jumlah restock dari rata-rata penjualan 7 hari` |
 
-## 3. Data lapangan: rencana dan realisasi
+    ## 3. Data lapangan: rencana dan realisasi
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `<isi: narasumber / transaksi>`
+Jalur yang saya pilih: `transaksi`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `<isi: misalnya pemilik usaha laundry dekat kampus>` | `<isi: UMKM sejenis kasus saya>` | `<isi: tatap muka, PTS−4>` | `<isi: belum / selesai, lihat docs/01>` |
-| N2 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
-| N3 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
+| T | `Catatan penjualan harian di toko kelontong yang akan saya datangi` | `Dari catatan ini kelihatan barang apa yang cepat laku dan kapan barangnya habis` | `Saya salin sendiri minimal 20 transaksi dari catatan toko`, `minggu PTS-4` | `belum` |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
