@@ -139,11 +139,11 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+`A (narasumber)`
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+`Data berasal dari wawancara tatap muka dengan 3 orang di sebuah warung Madura pinggir jalan (nama warung dan nama narasumber tidak ditulis). Wawancara dilakukan pada 10 Desember 2026, sekitar satu minggu setelah PTS, antara kira-kira pukul [ISI JAM MULAI] dan 10.00 (jam perkiraan, tidak dicatat saat wawancara). N1 adalah pemilik sekaligus penjaga warung, N2 dan N3 adalah pelanggan tetap. Caranya tanya jawab langsung dengan daftar pertanyaan yang disiapkan lebih dulu. Jawaban dicatat apa adanya, dan kutipan diambil dari satu jawaban tanpa diubah. Izin: ya (lisan). Ketiganya memberi izin setelah saya menjelaskan bahwa data dipakai untuk tugas kuliah dan hanya peran yang ditulis. Satu calon narasumber lain menolak dan tidak dimasukkan. Tanya ulang ke N1 pada [ISI TANGGAL DAN JAM] untuk memastikan jadwal jaga: N1 menyatakan dirinya yang bertugas pada Senin 7 Desember, tetapi hari itu ia menitipkan warung ke sepupunya, sehingga yang dilihat N2 pukul 20.00 adalah sepupunya.`
 
 ### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
 
@@ -151,90 +151,66 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | `Pemilik sekaligus penjaga warung Madura` |
+| Hubungan dengan kasus | `Pemilik warung Madura (toko kelontong buka 24 jam) yang mengelola stok sendiri dan mengalami langsung barang habis tanpa disadari` |
+| Cara dan lama | `Tatap muka di dalam warung, sekitar 10 menit ` |
+| Izin | `ya (lisan)` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `Kapan terakhir kali ada barang yang ternyata habis tanpa Bapak sadari?` | `Senin sore, 7 Desember, sekitar pukul 16.00. Ia mengira masih ada sisa satu dus di tumpukan kardus belakang, ternyata kosong sejak Minggu malam.` |
+| 2 | `Barang apa itu?` | `Minyak goreng kemasan 1 liter, yang paling sering dicari. Tepung terigu plastik seperempat juga habis.` |
+| 3 | `Waktu itu, bagaimana Bapak baru tahu barangnya habis?` | `Baru tahu saat pembeli menanyakannya. Rak depan sudah kosong, dan dus cadangan di belakang yang ia kira masih berisi ternyata kosong.` |
+| 4 | `Saat itu ada pembeli yang sedang mencari barang tersebut? Apa yang terjadi?` | `Seorang ibu langganan tidak jadi membeli minyak, hanya membayar telur dan mi, lalu pergi ke minimarket. N1 memesan 2 dus lewat WhatsApp ke agen, tetapi baru bisa dikirim Selasa pukul 09.00. Sampai malam sekitar 5 sampai 6 orang menanyakan minyak goreng lalu pergi karena kosong.` |
+| 5 | `Dalam sebulan terakhir, barang apa saja yang paling sering habis?` | `Minyak goreng 1 liter, gula pasir kemasan seperempat dan setengah kilo, dua merek rokok terlaris, dan kopi sachet hitam. Kejadian habis mendadak sekitar 4 sampai 5 kali sejak awal Desember, paling sering Minggu malam atau Senin pagi karena agen tidak mengirim hari Minggu.` |
+| 6 | `Pada kejadian hari Senin itu, apakah Bapak sempat melihat atau mencatat stok dulu?` | `Tidak sempat mencatat. Saat sore atau malam ramai ia sibuk melayani. Stok biasanya hanya dihafal dan dilirik sekilas saat sepi, tanpa buku. Barang yang habis saat jaga malam kadang tertutup kardus di belakang sehingga tidak kelihatan.` |
+| 7 | `Kapan terakhir kali Bapak merasa rugi karena barang kosong, dan ruginya seperti apa?` | `Kamis malam, 3 Desember. Air mineral kemasan dus, minuman dingin, dan beberapa bungkus rokok habis bersamaan. Satu keluarga yang biasa membeli bekal perjalanan (sekitar Rp150.000 sampai Rp200.000) tidak jadi belanja dan pergi ke minimarket. Esok paginya N1 harus ke pasar membeli eceran dengan harga lebih mahal dan mengeluarkan uang bensin.`|
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "`Ya tahunya pas ada yang beli, kalau nggak ditanyain orang mah saya nggak ngeh.`"
 
 #### N2
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | `Pelanggan tetap (karyawan swasta)` |
+| Hubungan dengan kasus | `Pelanggan tetap sekitar dua tahun, belanja 5 sampai 6 kali seminggu, dan pernah mendapati barang yang dicari kosong` |
+| Cara dan lama | `Tatap muka di depan warung, sekitar 9 menit` |
+| Izin | `ya (lisan)` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `Kapan terakhir kali barang yang Mas cari ternyata habis?` | `Senin malam, 7 Desember, sekitar pukul 20.00, setelah pulang kerja.` |
+| 2 | `Barang apa itu?` | `Air mineral galon merek yang biasa diminum, dan minyak goreng 1 liter titipan penghuni kos sebelah. Keduanya kosong.` |
+| 3 | `Waktu itu apa yang Mas lakukan: menunggu, ganti barang, atau beli di tempat lain?` | `Tidak menunggu karena sudah haus. Penjaga (sepupu pemilik) menawarkan galon merek lain tetapi ia tidak cocok. Ia hanya membeli sebungkus rokok, lalu naik motor ke minimarket di jalan raya untuk membeli galon dan minyak goreng. Ia kesal karena harus berputar balik memakai jas hujan.` |
+| 4 | `Dalam sebulan terakhir, berapa kali itu terjadi?` | `Sekitar 3 sampai 4 kali sejak awal bulan: susu kaleng (Minggu malam dua minggu lalu), kopi rentengan (hari Sabtu), dan kejadian Senin malam itu.`|
+| 5 | `Barang apa yang paling sering Mas dapati habis di toko ini?` | `Air mineral galon (terutama malam hari), rokok merek tertentu, dan kopi sachet hitam. Mi instan goreng varian pedas kadang kosong di akhir bulan.` |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "`Akhirnya malam itu saya nggak jadi beli apa-apa di sini, cuma beli rokok sebungkus doang, terus saya naik motor lagi agak jauh ke minimarket depan jalan raya buat beli galon sama minyak goreng titipan teman.`"
 
 #### N3
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | `Pelanggan tetap (ibu rumah tangga)` |
+| Hubungan dengan kasus | `Pelanggan tetap sekitar tiga tahun lebih, belanja 6 sampai 7 kali seminggu, dan pernah mendapati barang yang dicari kosong`|
+| Cara dan lama | `Tatap muka di depan warung, sekitar 10 menit` |
+| Izin | `ya (lisan)` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `Kapan terakhir kali barang yang Ibu cari ternyata habis?` | `Selasa pagi, 8 Desember, sekitar pukul 06.30, saat menyiapkan sarapan.` |
+| 2 | `Barang apa itu?` | `Gas LPG 3 kg dan gula pasir kemasan setengah kilo. Keduanya kosong.` |
+| 3 | `Waktu itu apa yang Ibu lakukan: menunggu, ganti barang, atau beli di tempat lain?` | `Tidak menunggu. Penjaga (sepupu pemilik) bilang gas sudah habis sejak subuh dan belum ada kiriman. Ia tidak jadi membeli apa-apa dan berjalan ke warung lain di ujung gang seberang yang masih punya gas, dengan harga Rp1.000 lebih mahal. Memasak telat sekitar setengah jam dan anaknya tidak sempat sarapan di rumah.` |
+| 4 | `Dalam sebulan terakhir, berapa kali itu terjadi?` | `Sekitar 3 kali sejak awal bulan: santan sachet (minggu sebelumnya), tepung terigu seperempat (Rabu pekan lalu), dan gas serta gula pada Selasa itu.` |
+| 5 | `Barang apa yang paling sering Ibu dapati habis di toko ini?` | `Gas 3 kg di pagi hari, gula pasir setengah kilo, dan minyak goreng 1 liter. Telur ayam kadang tinggal yang kecil atau habis kalau sudah sore.` |
 
-Kutipan langsung: "`<isi>`"
 
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
+Kutipan langsung: "`Ya udah Ibu nggak jadi beli apa-apa di sini, buru-buru jalan kaki agak jauh ke warung di ujung gang seberang sana.`"
 
 ### 5.4 Temuan awal
 
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | `Stok tidak dicatat, dan barang yang kosong baru diketahui saat ada pembeli yang mencarinya.` | `N1` |
+| TA2 | `Pembeli yang mendapati barang kosong tidak jadi membeli di warung, lalu pindah ke minimarket atau warung lain.` | `N1, N2, N3` |
+| TA3 | `Minyak goreng 1 liter disebut kosong oleh ketiga narasumber, gula pasir kemasan kecil oleh N1 dan N3, serta rokok merek tertentu dan kopi sachet oleh N1 dan N2.` | `N1, N2, N3` |

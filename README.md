@@ -32,11 +32,13 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `transaksi`
+Jalur yang saya pilih: `narasumber`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| T | `Catatan penjualan harian di toko kelontong yang akan saya datangi` | `Dari catatan ini kelihatan barang apa yang cepat laku dan kapan barangnya habis` | `Saya salin sendiri minimal 20 transaksi dari catatan toko`, `minggu PTS-4` | `belum` |
+| N1 | Pemilik toko Madura yang juga menjaga tokonya | Yang mengelola stok dan melayani pembeli sendiri, jadi tahu langsung kalau barang habis | Wawancara tatap muka, PTS-4 | belum |
+| N2 | Pelanggan tetap toko | Yang rutin beli dan pernah mendapati barang yang dicari habis | Wawancara singkat, PTS-4 | belum |
+| N3 | Pelanggan tetap toko | Yang rutin beli dan pernah mendapati barang yang dicari habis | Wawancara singkat, PTS-4 | belum |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
