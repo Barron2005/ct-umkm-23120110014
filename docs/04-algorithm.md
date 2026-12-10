@@ -141,50 +141,141 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<isi: nama fitur>`
+### FW1 · `Catat stok masuk/keluar`
 
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:** `kodeBarang` (teks), `jenis` (teks: `masuk` atau `keluar`), `jumlah` (angka), `tanggal` (tanggal), tabel `BARANG` (`kodeBarang`, `stok`).`
+**Output:** `stok` terbaru (angka) dan satu catatan baru di `CATATAN_STOK` (`idCatatan`, `kodeBarang`, `jenis`, `jumlah`, `tanggal`), atau pesan galat: "Barang tidak dikenal", "Pilih masuk atau keluar", "Jumlah harus angka bulat lebih dari 0", "Stok tidak cukup".
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
+    S(["Mulai"]) --> I["Baca kodeBarang, jenis, jumlah, tanggal"]
+    I --> D1{"kodeBarang ada di BARANG?"}
+    D1 -- "Tidak" --> E1["Tampilkan galat: Barang tidak dikenal"]
+    E1 --> X(["Selesai"])
+    D1 -- "Ya" --> D2{"jenis adalah masuk atau keluar?"}
+    D2 -- "Tidak" --> E2["Tampilkan galat: Pilih masuk atau keluar"]
+    E2 --> X
+    D2 -- "Ya" --> D3{"jumlah angka bulat dan lebih dari 0?"}
+    D3 -- "Tidak" --> E3["Tampilkan galat: Jumlah harus angka bulat lebih dari 0"]
+    E3 --> X
+    D3 -- "Ya" --> D4{"jenis keluar dan jumlah lebih besar dari stok?"}
+    D4 -- "Ya" --> E4["Tampilkan galat: Stok tidak cukup"]
+    E4 --> X
+    D4 -- "Tidak" --> D5{"jenis adalah masuk?"}
+    D5 -- "Ya" --> U1["stok ← stok + jumlah"]
+    D5 -- "Tidak" --> U2["stok ← stok - jumlah"]
+    U1 --> C["Simpan catatan baru dengan idCatatan unik"]
+    U2 --> C
+    C --> P["Jalankan CEK_PERINGATAN(BARANG)"]
+    P --> O["Tampilkan stok terbaru"]
+    O --> X
 ```
 
 **Pseudocode**
 
 ```text
-NAMA_PROSES(input)
-  isi
+CATAT_STOK(kodeBarang, jenis, jumlah, tanggal, BARANG)
+  JIKA kodeBarang tidak ada di BARANG MAKA
+    KEMBALIKAN galat "Barang tidak dikenal"
+  JIKA jenis bukan "masuk" dan jenis bukan "keluar" MAKA
+    KEMBALIKAN galat "Pilih masuk atau keluar"
+  JIKA jumlah bukan angka bulat atau jumlah < 1 MAKA
+    KEMBALIKAN galat "Jumlah harus angka bulat lebih dari 0"
+  JIKA jenis = "keluar" dan jumlah > BARANG[kodeBarang].stok MAKA
+    KEMBALIKAN galat "Stok tidak cukup"
+  JIKA jenis = "masuk" MAKA
+    BARANG[kodeBarang].stok ← BARANG[kodeBarang].stok + jumlah
+  SELAIN ITU
+    BARANG[kodeBarang].stok ← BARANG[kodeBarang].stok - jumlah
+  idCatatan ← BUAT_ID_UNIK()
+  SIMPAN catatan (idCatatan, kodeBarang, jenis, jumlah, tanggal)
+  CEK_PERINGATAN(BARANG)
+  KEMBALIKAN BARANG[kodeBarang].stok
 ```
 
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+| K1 | `jumlah` nol atau negatif | Galat "Jumlah harus angka bulat lebih dari 0"; `stok` dan catatan tidak berubah | FW1: setiap catatan harus mengubah stok |
+| K2 | `jenis` = `keluar`, `jumlah` sama dengan `stok` (misalnya stok 3, keluar 3) | Diterima; `stok` jadi 0 dan peringatan "habis" muncul dari FW2 | P1: barang kosong membuat pembeli pergi, jadi peringatan harus muncul |
+| K3 | `jenis` = `keluar`, `jumlah` lebih besar dari `stok` (stok 3, keluar 4) | Galat "Stok tidak cukup"; `stok` tetap 3 dan tidak ada catatan baru | FW1: `stok` tidak boleh negatif |
+| K4 | `kodeBarang` tidak ada di `BARANG` | Galat "Barang tidak dikenal"; tidak ada catatan | Model data `03`: `kodeBarang` adalah PK |
 
-### FW2 · `<isi: nama fitur>`
+### FW2 · `Peringatan stok di bawah batas minimum`
 
-`<isi: salin empat bagian seperti FW1>`
+**Input:** tabel `BARANG` (`kodeBarang`, `nama`, `stok`, `batasMinimum`).
+**Output:** `daftarPeringatan` (daftar berisi `nama`, `stok`, `batasMinimum`, dan `tingkat` yaitu `habis` atau `menipis`), atau pesan "Semua stok aman", atau galat "Batas minimum belum diisi: " diikuti `nama` barangnya.
 
-### FW3 · `<isi: nama fitur>`
+**Flowchart**
 
-`<isi: salin empat bagian seperti FW1>`
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca semua barang di BARANG"]
+    I --> L0["daftarPeringatan ← kosong"]
+    L0 --> D1{"Masih ada barang yang belum dicek?"}
+    D1 -- "Tidak" --> D5{"daftarPeringatan kosong?"}
+    D1 -- "Ya" --> D2{"batasMinimum kosong atau negatif?"}
+    D2 -- "Ya" --> E1["Tampilkan galat: Batas minimum belum diisi"]
+    E1 --> X(["Selesai"])
+    D2 -- "Tidak" --> D3{"stok sama dengan 0?"}
+    D3 -- "Ya" --> A1["Tambahkan barang ke daftarPeringatan, tingkat habis"]
+    A1 --> D1
+    D3 -- "Tidak" --> D4{"stok kurang dari batasMinimum?"}
+    D4 -- "Ya" --> A2["Tambahkan barang ke daftarPeringatan, tingkat menipis"]
+    A2 --> D1
+    D4 -- "Tidak" --> D1
+    D5 -- "Ya" --> O1["Tampilkan: Semua stok aman"]
+    O1 --> X
+    D5 -- "Tidak" --> O2["Tampilkan daftarPeringatan"]
+    O2 --> X
+```
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+**Pseudocode**
 
-Input yang dicoba: `<isi>`
+```text
+CEK_PERINGATAN(BARANG)
+  daftarPeringatan ← daftar kosong
+  UNTUK SETIAP barang DALAM BARANG
+    JIKA barang.batasMinimum kosong atau barang.batasMinimum < 0 MAKA
+      KEMBALIKAN galat "Batas minimum belum diisi: " + barang.nama
+    JIKA barang.stok = 0 MAKA
+      TAMBAHKAN (barang.nama, barang.stok, barang.batasMinimum, "habis") KE daftarPeringatan
+    SELAIN ITU
+      JIKA barang.stok < barang.batasMinimum MAKA
+        TAMBAHKAN (barang.nama, barang.stok, barang.batasMinimum, "menipis") KE daftarPeringatan
+  JIKA daftarPeringatan kosong MAKA
+    KEMBALIKAN pesan "Semua stok aman"
+  KEMBALIKAN daftarPeringatan
+```
 
-| Langkah | `<variabel 1>` | `<variabel 2>` |
-|---|---|---|
-| `<isi>` | | |
+`stok = 0` selalu diberi peringatan "habis" walau `batasMinimum` bernilai 0, karena pada 4 dari 4 kejadian (P1) pembeli pergi saat barang kosong. Peringatan "menipis" hanya muncul kalau `stok` benar-benar di bawah `batasMinimum`, bukan sama dengan.
 
-Output: `<isi>`
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K5 | `stok` sama dengan `batasMinimum` (stok 6, batas 6) | Tidak ada peringatan, karena tepat di batas bukan di bawah. Stok 5 dengan batas 6 menghasilkan peringatan "menipis". | FW2: "di bawah batas minimum" |
+| K6 | `stok` 0 dan `batasMinimum` 0 | Tetap muncul peringatan "habis" | P1: 4 dari 4 pembeli pindah saat barang kosong |
+| K7 | `batasMinimum` kosong atau negatif | Galat "Batas minimum belum diisi: " + `nama`; tidak ada peringatan yang dihasilkan | Model data `03`: `batasMinimum` dibaca FW2 |
+| K8 | Tiga barang berada di bawah batas bersamaan | Ketiganya masuk `daftarPeringatan`, tidak ada yang terlewat | N1: air mineral dus, minuman dingin, dan rokok habis bersamaan pada Kamis |
+
+
+### Uji tangan: FW `FW2`
+
+Input yang dicoba: tiga barang di `BARANG`:
+- `MGR1L` Minyak goreng 1 liter, `stok` 0, `batasMinimum` 6
+- `GLA05` Gula pasir setengah kilo, `stok` 6, `batasMinimum` 6
+- `KPS01` Kopi sachet hitam, `stok` 4, `batasMinimum` 5
+
+| Langkah | `stok` | `batasMinimum` | `daftarPeringatan` |
+|---|---|---|---|
+| Mulai | | | kosong |
+| Barang `MGR1L`: batas terisi; `stok` = 0, jadi "habis" | 0 | 6 | MGR1L habis |
+| Barang `GLA05`: `stok` bukan 0; 6 kurang dari 6? Tidak, lewati | 6 | 6 | MGR1L habis |
+| Barang `KPS01`: `stok` bukan 0; 4 kurang dari 5? Ya, "menipis" | 4 | 5 | MGR1L habis, KPS01 menipis |
+| Tidak ada barang tersisa; daftar tidak kosong | | | MGR1L habis, KPS01 menipis |
+
+Output: `daftarPeringatan` berisi Minyak goreng 1 liter (habis) dan Kopi sachet hitam (menipis).
