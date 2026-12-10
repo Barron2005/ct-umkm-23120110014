@@ -96,9 +96,8 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | `Catat stok masuk/keluar` |
+| FW2 | `Peringatan stok di bawah batas minimum` |
 
 ### 5.2 Pohon masalah
 
@@ -106,25 +105,33 @@ Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini a
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+   R["Pemilik toko kelontong dan pembeli sama-sama rugi saat stok barang habis tanpa disadari, karena pembeli datang dan barangnya kosong lalu kecewa."]
+    R --> A["1. Mengetahui stok yang tersisa"]
+    R --> B["2. Memesan ulang sebelum barang habis"]
+    R --> C["3. Melayani pembeli ketika barang kosong"]
+    A --> A1["1.1 Catat setiap barang yang masuk dan keluar"]
+    A --> A2["1.2 Tampilkan jumlah stok terkini tiap barang"]
+    A --> A3["1.3 Beri tahu penjaga lain saat pergantian jaga"]
+    A1 --> A11["1.1.1 Catat stok masuk/keluar setiap barang datang atau terjual (FW1)"]
+    B --> B1["2.1 Tentukan batas minimum tiap barang"]
+    B --> B2["2.2 Tentukan jumlah yang dipesan ke agen"]
+    B --> B3["2.3 Perhitungkan jadwal kirim agen, termasuk hari Minggu tanpa pengiriman"]
+    B1 --> B11["2.1.1 Beri peringatan saat stok di bawah batas minimum (FW2)"]
+    B2 --> B21["2.2.1 Hitung saran jumlah restock dari rata-rata penjualan 7 hari (Bonus)"]
+    C --> C1["3.1 Beri tahu pembeli kapan barang tersedia lagi"]
+    C --> C2["3.2 Tawarkan barang pengganti yang masih ada"]
+    C1 --> C11["3.1.1 Ketahui jadwal kiriman dari agen"]
+    C2 --> C21["3.2.1 Cocokkan barang pengganti dengan yang dicari pembeli"]
+    classDef fw fill:#e6f4ea,stroke:#1e7d32,color:#000
+    class A11,B11 fw
+    classDef bonus fill:#fff4e5,stroke:#b26a00,color:#000
+    class B21 bonus
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. `Mengetahui stok yang tersisa` | `N1: tidak sempat mencatat saat ramai dan baru tahu minyak goreng habis ketika pembeli menanyakannya (Senin, 7 Desember); barang yang habis saat jaga malam tertutup kardus sehingga tidak kelihatan.` |
+| 2. `Memesan ulang sebelum barang habis` | `N1: memesan minyak goreng ke agen lewat WhatsApp setelah tahu habis, baru dikirim Selasa pukul 09.00; agen tidak mengirim hari Minggu, sehingga barang habis mendadak sekitar 4 sampai 5 kali sejak awal Desember.` |
+| 3. `Melayani pembeli ketika barang kosong` | `N1, N2, N3: pembeli pindah ke minimarket atau warung lain saat barang kosong; N2 ditawari galon merek lain tetapi tidak cocok.` |
