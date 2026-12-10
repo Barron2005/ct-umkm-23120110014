@@ -128,9 +128,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | `Pembeli yang mendapati barang kosong tidak menunggu, tetapi pindah membeli di tempat lain, sehingga warung kehilangan penjualan itu.` | `Pada 4 dari 4 kejadian yang diceritakan sampai akhir, pembeli pindah ke tempat lain (3 ke minimarket, 1 ke warung lain). 0 dari 4 pembeli menunggu barang tersedia.` | `N1, N2, N3` | `Peringatan stok (FW2) harus muncul sebelum stok mencapai 0, jadi dipicu oleh atribut "batasMinimum", bukan saat stok habis.` |
+| P2 | `Barang yang kosong berulang kali adalah barang yang sama.` | `Minyak goreng 1 liter disebut kosong oleh 3 dari 3 narasumber. Gula pasir kemasan kecil, rokok merek tertentu, kopi sachet, dan tepung terigu kemasan kecil masing-masing disebut oleh 2 dari 3 narasumber.` | `N1, N2, N3` | `Setiap barang punya "batasMinimum" sendiri (FW2), bukan satu angka untuk semua. Kelima barang ini menjadi barang awal yang dicatat di FW1.` |
+| P3 | `Kekosongan menumpuk dari Sabtu sampai Selasa. N1 menyebut penyebabnya: agen tidak mengirim hari Minggu.` | `5 dari 7 kejadian pembeli menemui barang kosong yang disebut harinya terjadi pada Sabtu sampai Selasa (Sabtu 1, Minggu 1, Senin 2, Selasa 1). 2 sisanya Rabu dan Kamis.` | `N1, N2, N3` | `Setiap catatan stok menyimpan "tanggal" dan "jumlah" agar rata-rata penjualan 7 hari bisa dihitung (Bonus), dan peringatan FW2 perlu terlihat paling lambat hari Sabtu.` |
 
 ### 5.2 Model data
 
@@ -138,34 +138,41 @@ Diagram (dianjurkan). Ganti nama entitas dan atribut:
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    BARANG ||--o{ CATATAN_STOK : "dicatat dalam"
+    BARANG {
+        string kodeBarang PK "MGR1L"
+        string nama
+        int stok
+        int batasMinimum
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    CATATAN_STOK {
+        string idCatatan PK "C-0001"
+        string kodeBarang
+        string jenis "masuk atau keluar"
+        int jumlah
+        date tanggal
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas (satu kalimat): `satu barang punya banyak catatan stok (masuk atau keluar), dan setiap catatan stok hanya untuk satu barang.`
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| BARANG | `kodeBarang` (PK) | teks | `MGR1L` | FW1, FW2, P2 |
+| BARANG | `nama` | teks | `Minyak goreng 1 liter` | FW1, FW2, P2 |
+| BARANG | `stok` | angka | `8` | FW1, FW2 |
+| BARANG | `batasMinimum` | angka | `6` | FW2, P1, P2 |
+| CATATAN_STOK | `idCatatan` (PK) | teks | `C-0001` | FW1 |
+| CATATAN_STOK | `kodeBarang` | teks | `MGR1L` | FW1 |
+| CATATAN_STOK | `jenis` | teks | `keluar` (pilihan: `masuk`, `keluar`) | FW1, Bonus |
+| CATATAN_STOK | `jumlah` | angka | `2` | FW1, Bonus |
+| CATATAN_STOK | `tanggal` | tanggal | `7 Desember 2026` | Bonus, P3 |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| `Harga beli, harga jual, dan omzet` | `Tidak dibaca FW1, FW2, maupun Bonus. Yang dikeluhkan N1, N2, dan N3 adalah barang kosong, bukan hitungan uang.` |
+| `Data pelanggan (nama, nomor HP, riwayat belanja)` | `Pembeli yang pergi tidak pernah tercatat (P1) dan tidak ada FW yang membutuhkannya. Data pribadi juga tidak boleh ada di repo yang public.` |
+| `Data agen dan status pemesanan` | `Pemesanan dilakukan pemilik lewat WhatsApp (N1) dan tidak dibaca FW mana pun. Aplikasi hanya memberi peringatan (FW2) dan saran jumlah (Bonus).`|
+| `Identitas penjaga yang mencatat` | `Stok yang tampil sama untuk semua penjaga, jadi tidak ada FW yang membutuhkan siapa pencatatnya, walau N1 jaga bergantian dengan sepupunya.` |
