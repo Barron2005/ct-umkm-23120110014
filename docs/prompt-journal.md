@@ -146,30 +146,63 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
-| PAS | `<isi>` | `<isi>` | `<isi>` |
-
+| PTS | `3` | `J01, J02, J03` | `Evaluation, Pattern Recognition` |
+| PAS | `0` | `-` |`-`|
 ### Fase PTS
 
-Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
+#### J01 · `Peran narasumber untuk warung Madura`
 
-#### J01 · `<isi: judul singkat>`
+**Tanggal:** `9 Desember 2026 (prompt), dikoreksi 10 Desember 2026`, minggu `minggu pengerjaan blueprint (setelah tanggal PTS, 3 Desember`
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
-
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** `Menentukan siapa tiga narasumber untuk Jalur A di `docs/01-data-lapangan.md` setelah saya pindah dari Jalur B (transaksi).`
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: `Claude`) `pak gw jadinya narasumber aja deh jangan transaksi`
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+**Ringkasan jawaban AI:** `AI menjelaskan syarat Jalur A dengan benar (3 orang berbeda, masing-masing minimal 5 pertanyaan dan 1 kutipan) dan menyusun daftar pertanyaan. Untuk narasumbernya, AI menyarankan tiga peran: pemilik toko, penjaga atau karyawan, dan pembeli langganan.`
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Penilaian saya:** `kurang`
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Koreksi & alasan:** `Tiga peran itu tidak cocok untuk toko yang saya datangi, yaitu warung Madura. Di sana pemilik sekaligus penjaga, jadi "pemilik" dan "penjaga" adalah orang yang sama dan tidak boleh dihitung dua narasumber, karena syarat Jalur A adalah 3 orang berbeda (`docs/01` bagian 1). Saya menanyakan ini ke AI pada 10 Desember, lalu AI mengoreksi susunannya menjadi satu pemilik-penjaga dan dua pelanggan tetap dengan latar belakang berbeda. Pemeriksaan: N1 adalah pemilik sekaligus penjaga (sepupunya yang jaga malam tidak saya wawancarai), N2 karyawan swasta, N3 ibu rumah tangga, jadi ada 3 orang berbeda. Koreksi dipakai di `docs/01-data-lapangan.md` bagian 5.3A (peran N1, N2, N3), commit 422c1eb.`
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+**Pilar CT:** `Evaluation`
+
+#### J02 · Daftar pertanyaan wawancara
+
+**Tanggal:** 10 Desember 2026, minggu pengerjaan blueprint (setelah tanggal PTS, 3 Desember)
+
+**Tujuan:** Mendapatkan daftar pertanyaan berurutan untuk mewawancarai pemilik dan pelanggan tetap tentang barang yang habis, sesuai aturan `docs/01`.
+
+**Prompt:**
+
+> (tool AI: `Claude`) `untuk pertanyaan yang gw pake menurut lu gmn yang sesuai sama tugas gw ini tapi pertanyaannya terurut ya`
+
+**Ringkasan jawaban AI:** `AI memberi kalimat pembuka untuk minta izin, 8 pertanyaan untuk pemilik dan 7 untuk pelanggan, semuanya tentang kejadian yang sudah terjadi, serta tips pertanyaan lanjutan. Beberapa pertanyaan menawarkan pilihan jawaban ("menunggu, ganti barang, atau beli di tempat lain"; "di buku, diingat, atau dicek langsung di rak"), dan satu memakai frasa abstrak ("habis tanpa Bapak/Ibu sadari").`
+
+**Penilaian saya:** `kurang`
+
+**Koreksi & alasan:** `Di lapangan, pertanyaan yang abstrak atau berpilihan membuat narasumber bingung atau menjawab dengan pendapat umum. Dari catatan wawancara saya (Sesi Wawancara), narasumber bingung atau ragu pada 7 dari 22 pertanyaan (N1: 3 dari 8, N2: 2 dari 7, N3: 2 dari 7), dan menjawab dengan pendapat umum pada 3 pertanyaan lain (satu per narasumber). Pada ketujuh pertanyaan itu saya harus memberi contoh jawaban. Jawaban yang muncul setelah contoh saya mengulang isi contoh itu (N2 dan N3 pada pertanyaan perubahan kebiasaan belanja), padahal `docs/01` bagian 2.1 meminta pertanyaan tentang kejadian nyata tanpa memancing. Koreksi: jawaban yang dipicu contoh tidak saya pakai sebagai kutipan atau dasar pola. Yang dipakai hanya jawaban tentang kejadian yang diceritakan sendiri oleh narasumber. Dipakai di `docs/01-data-lapangan.md` (kutipan N1, N2, N3; commit 422c1eb) dan `docs/03-pattern-abstraction.md` (pola P1 sampai P3 dihitung dari kejadian). Untuk wawancara berikutnya, pertanyaan dibuat terbuka tanpa pilihan, misalnya "Ceritakan kejadian terakhir dari awal."`
+
+**Pilar CT:** `Pattern Recognition`
+
+#### J03 · Memilih kutipan langsung
+
+**Tanggal:** 10 Desember 2026, minggu pengerjaan blueprint (setelah tanggal PTS, 3 Desember)
+
+**Tujuan:** Memilih satu kutipan langsung per narasumber untuk `docs/01`, setelah kutipan awal saya digabung dari beberapa jawaban.
+
+**Prompt:**
+
+> (tool AI: `Claude`) `bentar gw bantah omongan lu dulu sebelum gw perbaikin jadi untuk perbaikan point 1. oke berarti kutipan harus satu jawaban tidak boleh di camour jawaban lain, N3 bukannya sama aja pak cuman di rubah aja kalimat nya beraarti harus sesuai jawaban si narasumber gitu ya [...]`
+
+**Ringkasan jawaban AI:** `AI membenarkan bahwa kutipan harus satu jawaban dan persis ucapan narasumber, lalu menyarankan kutipan N1 dari Jawaban 4 serta N2 dan N3 dari Jawaban 7. Setelah saya mengirim isi `docs/01`, AI menarik saran untuk N2 dan N3.`
+
+**Penilaian saya:** `kurang`
+
+**Koreksi & alasan:** `Jawaban 7 N2 dan N3 muncul setelah saya memberi contoh jawaban ("mampir ke minimarket dulu", "beli di tukang sayur"), dan isinya mengulang contoh itu, padahal `docs/01` bagian 2.1 meminta kejadian nyata, bukan jawaban yang dipancing. Pemeriksaan: di catatan wawancara, Jawaban 7 N2 dan N3 didahului baris "Pewawancara membantu dengan contoh". Kutipan yang dipakai adalah kalimat yang menceritakan kejadian, yaitu N2 dari Jawaban 4 ("Akhirnya malam itu saya nggak jadi beli apa-apa di sini, ...") dan N3 dari Jawaban 4 ("Ya udah Ibu nggak jadi beli apa-apa di sini, ..."). Kedua kalimat itu persis sama dengan tulisan di catatan wawancara. Dipakai di `docs/01-data-lapangan.md` bagian 5.3A, commit 422c1eb.`
+
+**Pilar CT:** `Evaluation`
 
 ### Fase PAS
 
