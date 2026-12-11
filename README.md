@@ -208,10 +208,10 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | `Claude (Anthropic)` |
+| Saya pakai untuk | `Memandu langkah pengerjaan repo (Git, GitHub, VS Code), menyusun daftar pertanyaan wawancara, menyusun draf pohon masalah, pola dan model data, serta flowchart dan pseudocode, mengecek sintaks Mermaid, dan merapikan prompt journal` |
+| Tidak saya pakai untuk | ` Mengarang jawaban narasumber atau data lapangan. Wawancara saya lakukan sendiri di warung dengan 3 narasumber, dan semua kutipan persis ucapan mereka dari catatan wawancara` |
+| Jumlah entri journal / kesalahan AI ditemukan | `6 entri / 3 kesalahan` |
 
 Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
 
