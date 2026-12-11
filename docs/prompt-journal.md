@@ -180,7 +180,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 **Ringkasan jawaban AI:** `AI memberi kalimat pembuka untuk minta izin, 8 pertanyaan untuk pemilik dan 7 untuk pelanggan, semuanya tentang kejadian yang sudah terjadi, serta tips pertanyaan lanjutan. Beberapa pertanyaan menawarkan pilihan jawaban ("menunggu, ganti barang, atau beli di tempat lain"; "di buku, diingat, atau dicek langsung di rak"), dan satu memakai frasa abstrak ("habis tanpa Bapak/Ibu sadari").`
 
-**Penilaian saya:** `kurang`
+**Penilaian saya:** `Pas`
 
 **Koreksi & alasan:** `Di lapangan, pertanyaan yang abstrak atau berpilihan membuat narasumber bingung atau menjawab dengan pendapat umum. Dari catatan wawancara saya (Sesi Wawancara), narasumber bingung atau ragu pada 7 dari 22 pertanyaan (N1: 3 dari 8, N2: 2 dari 7, N3: 2 dari 7), dan menjawab dengan pendapat umum pada 3 pertanyaan lain (satu per narasumber). Pada ketujuh pertanyaan itu saya harus memberi contoh jawaban. Jawaban yang muncul setelah contoh saya mengulang isi contoh itu (N2 dan N3 pada pertanyaan perubahan kebiasaan belanja), padahal `docs/01` bagian 2.1 meminta pertanyaan tentang kejadian nyata tanpa memancing. Koreksi: jawaban yang dipicu contoh tidak saya pakai sebagai kutipan atau dasar pola. Yang dipakai hanya jawaban tentang kejadian yang diceritakan sendiri oleh narasumber. Dipakai di `docs/01-data-lapangan.md` (kutipan N1, N2, N3; commit 422c1eb) dan `docs/03-pattern-abstraction.md` (pola P1 sampai P3 dihitung dari kejadian). Untuk wawancara berikutnya, pertanyaan dibuat terbuka tanpa pilihan, misalnya "Ceritakan kejadian terakhir dari awal."`
 
@@ -198,7 +198,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 **Ringkasan jawaban AI:** `AI membenarkan bahwa kutipan harus satu jawaban dan persis ucapan narasumber, lalu menyarankan kutipan N1 dari Jawaban 4 serta N2 dan N3 dari Jawaban 7. Setelah saya mengirim isi `docs/01`, AI menarik saran untuk N2 dan N3.`
 
-**Penilaian saya:** `kurang`
+**Penilaian saya:** `Pas`
 
 **Koreksi & alasan:** `Jawaban 7 N2 dan N3 muncul setelah saya memberi contoh jawaban ("mampir ke minimarket dulu", "beli di tukang sayur"), dan isinya mengulang contoh itu, padahal `docs/01` bagian 2.1 meminta kejadian nyata, bukan jawaban yang dipancing. Pemeriksaan: di catatan wawancara, Jawaban 7 N2 dan N3 didahului baris "Pewawancara membantu dengan contoh". Kutipan yang dipakai adalah kalimat yang menceritakan kejadian, yaitu N2 dari Jawaban 4 ("Akhirnya malam itu saya nggak jadi beli apa-apa di sini, ...") dan N3 dari Jawaban 4 ("Ya udah Ibu nggak jadi beli apa-apa di sini, ..."). Kedua kalimat itu persis sama dengan tulisan di catatan wawancara. Dipakai di `docs/01-data-lapangan.md` bagian 5.3A, commit 422c1eb.`
 
