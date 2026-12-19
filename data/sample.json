@@ -2,22 +2,11 @@
   "app": "kelontong-23120110014",
   "version": 1,
   "data": {
-    "catatan": [
-      {
-        "id": "contoh-1",
-        "title": "Data tersimpan di browser",
-        "body": "Catatan ini disimpan di localStorage. Coba ubah atau hapus, lalu muat ulang halaman. Perubahannya tetap ada."
-      },
-      {
-        "id": "contoh-2",
-        "title": "Cadangkan dengan Ekspor JSON",
-        "body": "Tombol Ekspor JSON mengunduh semua data menjadi satu file. File itu bisa dimasukkan lagi lewat Impor JSON, misalnya di HP lain."
-      },
-      {
-        "id": "contoh-3",
-        "title": "Ganti aplikasi contoh ini",
-        "body": "Buka js/app.js. Bagian bertanda FITUR KAMU adalah tempat fitur wajib kasusmu dibangun."
-      }
-    ]
+    "barang": [
+      { "id": "brg-mgr1l", "kodeBarang": "MGR1L", "nama": "Minyak goreng 1L", "stok": 0, "batasMinimum": 6 },
+      { "id": "brg-gla05", "kodeBarang": "GLA05", "nama": "Gula pasir kemasan kecil", "stok": 6, "batasMinimum": 6 },
+      { "id": "brg-kps01", "kodeBarang": "KPS01", "nama": "Kopi sachet", "stok": 4, "batasMinimum": 5 }
+    ],
+    "catatan_stok": []
   }
 }

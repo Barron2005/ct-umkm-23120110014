@@ -108,6 +108,7 @@ h1, h2, h3, p { margin: 0; }
   gap: var(--space-4);
   padding-bottom: var(--space-6);
 }
+.col { display: grid; gap: var(--space-4); min-width: 0; align-content: start; }
 
 .panel {
   background: var(--color-surface);
@@ -140,7 +141,7 @@ h1, h2, h3, p { margin: 0; }
 label { font-weight: 600; font-size: var(--text-sm); }
 .optional { font-weight: 400; color: var(--color-muted); }
 
-input[type="text"], textarea {
+input[type="text"], input[type="number"], select, textarea {
   width: 100%;
   min-height: var(--tap);
   padding: var(--space-2) var(--space-3);
@@ -152,13 +153,13 @@ input[type="text"], textarea {
   transition: border-color 150ms ease;
 }
 textarea { resize: vertical; min-height: 6.5rem; }
-input[type="text"]:hover, textarea:hover { border-color: var(--color-muted); }
-input[type="text"]:focus-visible, textarea:focus-visible {
+input[type="text"]:hover, input[type="number"]:hover, select:hover, textarea:hover { border-color: var(--color-muted); }
+input[type="text"]:focus-visible, input[type="number"]:focus-visible, select:focus-visible, textarea:focus-visible {
   border-color: var(--color-accent);
   outline-offset: 1px;
 }
 /* Selektor dibuat sama kuat dengan aturan :hover dan :focus di atas supaya merahnya menang */
-input[type="text"][aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--color-danger); }
+input[type="text"][aria-invalid="true"], input[type="number"][aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--color-danger); }
 .field-error { color: var(--color-danger); font-size: var(--text-sm); }
 
 .form-actions, .data-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -202,7 +203,7 @@ input[type="text"][aria-invalid="true"], textarea[aria-invalid="true"] { border-
 /* Di HP tombol utama formulir selebar layar */
 .form-actions .btn { flex: 1 1 auto; }
 
-/* Daftar catatan */
+/* Daftar barang dan riwayat */
 .note-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
 .note {
   display: grid;
@@ -268,13 +269,10 @@ input[type="text"][aria-invalid="true"], textarea[aria-invalid="true"] { border-
   .app-header { padding-block: var(--space-6) var(--space-5); }
   .layout {
     grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
-    grid-template-areas: "form list" "data list";
     align-items: start;
     gap: var(--space-5);
   }
-  .area-form { grid-area: form; }
-  .area-list { grid-area: list; }
-  .area-data { grid-area: data; }
+  .col { gap: var(--space-5); }
   .panel { padding: var(--space-5); }
   .form-actions .btn { flex: 0 0 auto; }
   .note {

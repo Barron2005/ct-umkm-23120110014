@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catatan</title>
-  <meta name="description" content="Aplikasi contoh starter: catatan yang tersimpan di browser, dengan ekspor dan impor JSON.">
+  <title>Stok Toko Kelontong</title>
+  <meta name="description" content="Aplikasi pencatatan stok masuk dan keluar untuk toko kelontong, dengan peringatan stok menipis.">
   <meta name="theme-color" content="#0f6657">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6657'/%3E%3Cpath d='M10 9h12M10 16h12M10 23h7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -12,70 +12,117 @@
 <body>
   <a class="skip-link" href="#main">Langsung ke isi</a>
 
-  <!-- GANTI: nama aplikasi dan kalimat pendek tentang kasusmu -->
   <header class="app-header">
     <div class="wrap header-inner">
       <span class="app-mark" aria-hidden="true"></span>
       <div>
-        <h1 class="app-title">Catatan</h1>
-        <p class="app-lead">Aplikasi contoh. Data tersimpan di browser ini.</p>
+        <h1 class="app-title">Stok Toko Kelontong</h1>
+        <p class="app-lead">Catat stok masuk dan keluar. Data tersimpan di browser ini.</p>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap layout">
-    <!-- FORMULIR: tambah dan ubah data -->
-    <section class="panel area-form" aria-labelledby="form-title">
-      <h2 id="form-title" class="panel-title">Tulis catatan</h2>
-      <form id="note-form" class="form" novalidate>
-        <div class="field">
-          <label for="note-title">Judul</label>
-          <input id="note-title" name="title" type="text" maxlength="80" required
-                 autocomplete="off" aria-describedby="title-error">
-          <p id="title-error" class="field-error" hidden>Judul wajib diisi.</p>
-        </div>
-        <div class="field">
-          <label for="note-body">Isi <span class="optional">(boleh kosong)</span></label>
-          <textarea id="note-body" name="body" rows="4" maxlength="500"></textarea>
-        </div>
-        <div class="form-actions">
-          <button id="submit-btn" class="btn btn-primary" type="submit">Simpan catatan</button>
-          <button id="cancel-btn" class="btn btn-secondary" type="button" hidden>Batal ubah</button>
-        </div>
-      </form>
-    </section>
+    <!-- Kolom kiri: formulir -->
+    <div class="col">
+      <!-- FW1: catat stok masuk/keluar -->
+      <section class="panel" aria-labelledby="stok-title">
+        <h2 id="stok-title" class="panel-title">Catat stok masuk atau keluar</h2>
+        <form id="stok-form" class="form" novalidate>
+          <div class="field">
+            <label for="stok-kode">Barang</label>
+            <select id="stok-kode" name="kodeBarang" required></select>
+          </div>
+          <div class="field">
+            <label for="stok-jenis">Jenis</label>
+            <select id="stok-jenis" name="jenis" required>
+              <option value="masuk">Masuk</option>
+              <option value="keluar">Keluar</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stok-jumlah">Jumlah</label>
+            <input id="stok-jumlah" name="jumlah" type="number" min="1" step="1" required
+                   aria-describedby="stok-error">
+            <p id="stok-error" class="field-error" role="alert" hidden></p>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Catat stok</button>
+          </div>
+        </form>
+      </section>
 
-    <!-- DAFTAR: hasil render dari state -->
-    <section class="panel area-list" aria-labelledby="list-title">
-      <div class="panel-head">
-        <h2 id="list-title" class="panel-title" tabindex="-1">Daftar catatan</h2>
-        <span id="note-count" class="count"></span>
-      </div>
-      <ul id="note-list" class="note-list"></ul>
-      <p id="empty-state" class="empty" hidden>Belum ada catatan. Tulis yang pertama lewat formulir.</p>
-    </section>
+      <!-- Tambah barang baru -->
+      <section class="panel" aria-labelledby="barang-title">
+        <h2 id="barang-title" class="panel-title">Tambah barang</h2>
+        <form id="barang-form" class="form" novalidate>
+          <div class="field">
+            <label for="barang-kode">Kode barang</label>
+            <input id="barang-kode" name="kodeBarang" type="text" maxlength="12" required
+                   autocomplete="off" aria-describedby="barang-error">
+          </div>
+          <div class="field">
+            <label for="barang-nama">Nama barang</label>
+            <input id="barang-nama" name="nama" type="text" maxlength="60" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="barang-stok">Stok awal</label>
+            <input id="barang-stok" name="stok" type="number" min="0" step="1" required>
+          </div>
+          <div class="field">
+            <label for="barang-batas">Batas minimum</label>
+            <input id="barang-batas" name="batasMinimum" type="number" min="0" step="1" required>
+            <p id="barang-error" class="field-error" role="alert" hidden></p>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Simpan barang</button>
+          </div>
+        </form>
+      </section>
+    </div>
 
-    <!-- DATA: cadangan dan pemulihan -->
-    <section class="panel area-data" aria-labelledby="data-title">
-      <h2 id="data-title" class="panel-title">Cadangan data</h2>
-      <p class="panel-note">Ekspor untuk menyimpan salinan. Impor mengganti semua data dengan isi file.</p>
-      <div class="data-actions">
-        <button id="export-btn" class="btn btn-secondary" type="button">Ekspor JSON</button>
-        <button id="import-btn" class="btn btn-secondary" type="button">Impor JSON</button>
-      </div>
-      <button id="reset-btn" class="btn btn-link data-reset" type="button">Kembalikan data contoh</button>
-      <input id="import-file" type="file" accept=".json,application/json" aria-label="Pilih file JSON untuk diimpor" hidden>
-    </section>
+    <!-- Kolom kanan: daftar dan cadangan -->
+    <div class="col">
+      <!-- Daftar barang dan stoknya -->
+      <section class="panel" aria-labelledby="barang-list-title">
+        <div class="panel-head">
+          <h2 id="barang-list-title" class="panel-title" tabindex="-1">Daftar barang</h2>
+          <span id="barang-count" class="count"></span>
+        </div>
+        <ul id="barang-list" class="note-list"></ul>
+        <p id="barang-empty" class="empty" hidden>Belum ada barang. Tambahkan lewat formulir.</p>
+      </section>
+
+      <!-- Riwayat catatan stok -->
+      <section class="panel" aria-labelledby="riwayat-title">
+        <h2 id="riwayat-title" class="panel-title">Riwayat stok</h2>
+        <ul id="riwayat-list" class="note-list"></ul>
+        <p id="riwayat-empty" class="empty" hidden>Belum ada catatan stok.</p>
+      </section>
+
+      <!-- DATA: cadangan dan pemulihan -->
+      <section class="panel" aria-labelledby="data-title">
+        <h2 id="data-title" class="panel-title">Cadangan data</h2>
+        <p class="panel-note">Ekspor untuk menyimpan salinan. Impor mengganti semua data dengan isi file.</p>
+        <div class="data-actions">
+          <button id="export-btn" class="btn btn-secondary" type="button">Ekspor JSON</button>
+          <button id="import-btn" class="btn btn-secondary" type="button">Impor JSON</button>
+        </div>
+        <button id="reset-btn" class="btn btn-link data-reset" type="button">Kembalikan data contoh</button>
+        <input id="import-file" type="file" accept=".json,application/json" aria-label="Pilih file JSON untuk diimpor" hidden>
+      </section>
+    </div>
   </main>
 
   <footer class="wrap app-footer">
-    <p>Starter proyek Computational Thinking. Ganti aplikasi contoh ini dengan aplikasi kasusmu.</p>
+    <p>Proyek Computational Thinking: pencatatan stok toko kelontong.</p>
   </footer>
 
   <p id="status" class="status" role="status" aria-live="polite"></p>
 
-  <!-- Urutan penting: storage.js dulu, baru app.js yang memakainya -->
+  <!-- Urutan penting: storage.js dan stok.js dulu, baru app.js yang memakainya -->
   <script src="js/storage.js"></script>
+  <script src="js/stok.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

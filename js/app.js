@@ -1,35 +1,40 @@
 /*
- * app.js: aplikasi contoh "Catatan".
+ * app.js: aplikasi stok toko kelontong.
  * Alurnya selalu sama:  STATE (data)  ->  RENDER (tampilan)  ->  EVENTS (aksi pengguna)
- * Setiap aksi mengubah data lewat db, lalu memanggil render() lagi.
+ * Setiap aksi mengubah data lewat db, lalu memanggil loadData() dan render() lagi.
+ * Perhitungan dan pemeriksaan input ada di js/stok.js (tanpa DOM, supaya bisa diuji).
  */
 
 // ===== 1. PENGATURAN =====
-// GANTI prefix dengan nama aplikasimu (misalnya 'laundry-ani') supaya datanya terpisah.
-// Samakan juga nilai "app" di data/sample.json, karena impor menolak file aplikasi lain.
 const db = CTStorage.open('kelontong-23120110014');
-const COLLECTION = 'catatan';
+const BARANG = 'barang';        // koleksi BARANG di docs/03
+const RIWAYAT = 'catatan_stok'; // koleksi CATATAN_STOK di docs/03
 const SAMPLE_URL = 'data/sample.json';
 
 // ===== 2. STATE =====
 const state = {
-  notes: [],       // salinan data dari db
-  editingId: null, // id catatan yang sedang diubah, null kalau sedang menambah
+  barang: [],  // salinan koleksi barang dari db
+  riwayat: [], // salinan koleksi catatan_stok dari db
 };
 
 // Elemen halaman yang dipakai berulang kali
 const el = {
-  form: document.getElementById('note-form'),
-  formTitle: document.getElementById('form-title'),
-  title: document.getElementById('note-title'),
-  titleError: document.getElementById('title-error'),
-  body: document.getElementById('note-body'),
-  submit: document.getElementById('submit-btn'),
-  cancel: document.getElementById('cancel-btn'),
-  list: document.getElementById('note-list'),
-  listTitle: document.getElementById('list-title'),
-  count: document.getElementById('note-count'),
-  empty: document.getElementById('empty-state'),
+  stokForm: document.getElementById('stok-form'),
+  stokKode: document.getElementById('stok-kode'),
+  stokJenis: document.getElementById('stok-jenis'),
+  stokJumlah: document.getElementById('stok-jumlah'),
+  stokError: document.getElementById('stok-error'),
+  barangForm: document.getElementById('barang-form'),
+  barangKode: document.getElementById('barang-kode'),
+  barangNama: document.getElementById('barang-nama'),
+  barangStok: document.getElementById('barang-stok'),
+  barangBatas: document.getElementById('barang-batas'),
+  barangError: document.getElementById('barang-error'),
+  barangList: document.getElementById('barang-list'),
+  barangCount: document.getElementById('barang-count'),
+  barangEmpty: document.getElementById('barang-empty'),
+  riwayatList: document.getElementById('riwayat-list'),
+  riwayatEmpty: document.getElementById('riwayat-empty'),
   exportBtn: document.getElementById('export-btn'),
   importBtn: document.getElementById('import-btn'),
   fileInput: document.getElementById('import-file'),
@@ -38,72 +43,106 @@ const el = {
 };
 
 // Data dari file impor bisa tidak lengkap atau salah tipe.
-// Fungsi ini memastikan setiap catatan punya judul dan isi berupa teks.
-function toNote(item) {
+// Dua fungsi ini memastikan setiap data punya atribut dengan tipe yang benar.
+function toBarang(item) {
   return {
     id: item.id,
-    title: typeof item.title === 'string' ? item.title.trim() : '',
-    body: typeof item.body === 'string' ? item.body : '',
+    kodeBarang: typeof item.kodeBarang === 'string' ? item.kodeBarang : '',
+    nama: typeof item.nama === 'string' ? item.nama : '',
+    stok: Number.isInteger(item.stok) ? item.stok : 0,
+    batasMinimum: Number.isInteger(item.batasMinimum) ? item.batasMinimum : null,
   };
 }
 
-function titleOf(note) {
-  return note.title || '(tanpa judul)';
+function toRiwayat(item) {
+  return {
+    id: item.id,
+    kodeBarang: typeof item.kodeBarang === 'string' ? item.kodeBarang : '',
+    jenis: typeof item.jenis === 'string' ? item.jenis : '',
+    jumlah: Number.isInteger(item.jumlah) ? item.jumlah : 0,
+    tanggal: typeof item.tanggal === 'string' ? item.tanggal : '',
+  };
 }
 
-function loadNotes() {
-  state.notes = db.list(COLLECTION).map(toNote);
+function loadData() {
+  state.barang = db.list(BARANG).map(toBarang);
+  state.riwayat = db.list(RIWAYAT).map(toRiwayat);
+}
+
+function hariIni() {
+  const d = new Date();
+  const dua = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + dua(d.getMonth() + 1) + '-' + dua(d.getDate());
 }
 
 // ===== 3. RENDER =====
 function render() {
-  const notes = state.notes.slice().reverse(); // terbaru di atas
-  el.list.replaceChildren(...notes.map(renderNote));
-  el.empty.hidden = notes.length > 0;
-  el.count.textContent = notes.length + ' catatan';
-
-  const editing = state.editingId !== null;
-  el.formTitle.textContent = editing ? 'Ubah catatan' : 'Tulis catatan';
-  el.submit.textContent = editing ? 'Simpan perubahan' : 'Simpan catatan';
-  el.cancel.hidden = !editing;
+  renderBarang();
+  renderPilihanBarang();
+  renderRiwayat();
 }
 
-// textContent (bukan innerHTML) supaya isi catatan tidak dijalankan sebagai HTML
-function renderNote(note) {
-  const li = document.createElement('li');
-  li.className = 'note' + (note.id === state.editingId ? ' is-editing' : '');
+// textContent (bukan innerHTML) supaya isi data tidak dijalankan sebagai HTML
+function renderBarang() {
+  el.barangList.replaceChildren(...state.barang.map(renderItemBarang));
+  el.barangEmpty.hidden = state.barang.length > 0;
+  el.barangCount.textContent = state.barang.length + ' barang';
+}
 
+function renderItemBarang(barang) {
+  const li = document.createElement('li');
+  li.className = 'note';
   const text = document.createElement('div');
   const title = document.createElement('h3');
   title.className = 'note-title';
-  title.textContent = titleOf(note);
-  text.append(title);
-  if (note.body) {
-    const body = document.createElement('p');
-    body.className = 'note-body';
-    body.textContent = note.body;
-    text.append(body);
-  }
-
-  const actions = document.createElement('div');
-  actions.className = 'note-actions';
-  actions.append(
-    makeButton('Ubah', 'btn btn-quiet', 'Ubah catatan ' + titleOf(note), () => startEdit(note.id)),
-    makeButton('Hapus', 'btn btn-quiet btn-danger', 'Hapus catatan ' + titleOf(note), () => deleteNote(note.id)),
-  );
-
-  li.append(text, actions);
+  title.textContent = barang.nama + ' (' + barang.kodeBarang + ')';
+  const info = document.createElement('p');
+  info.className = 'note-body';
+  const batas = barang.batasMinimum === null ? '-' : barang.batasMinimum;
+  info.textContent = 'Stok: ' + barang.stok + ' · Batas minimum: ' + batas;
+  text.append(title, info);
+  li.append(text);
   return li;
 }
 
-function makeButton(label, className, ariaLabel, onClick) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = className;
-  button.textContent = label;
-  button.setAttribute('aria-label', ariaLabel);
-  button.addEventListener('click', onClick);
-  return button;
+// Daftar pilihan barang di formulir catat stok. Pilihan yang sedang dipilih dipertahankan.
+function renderPilihanBarang() {
+  const dipilih = el.stokKode.value;
+  const pilihan = state.barang.map((barang) => {
+    const option = document.createElement('option');
+    option.value = barang.kodeBarang;
+    option.textContent = barang.kodeBarang + ' - ' + barang.nama;
+    return option;
+  });
+  el.stokKode.replaceChildren(...pilihan);
+  if (state.barang.some((barang) => barang.kodeBarang === dipilih)) {
+    el.stokKode.value = dipilih;
+  }
+}
+
+function renderRiwayat() {
+  const urut = state.riwayat.slice().reverse(); // terbaru di atas
+  el.riwayatList.replaceChildren(...urut.map(renderItemRiwayat));
+  el.riwayatEmpty.hidden = urut.length > 0;
+}
+
+function renderItemRiwayat(catatan) {
+  const barang = state.barang.find((b) => b.kodeBarang === catatan.kodeBarang);
+  const nama = barang ? barang.nama : catatan.kodeBarang;
+  const tanda = catatan.jenis === 'masuk' ? '+' : '-';
+
+  const li = document.createElement('li');
+  li.className = 'note';
+  const text = document.createElement('div');
+  const title = document.createElement('h3');
+  title.className = 'note-title';
+  title.textContent = nama + ': ' + tanda + catatan.jumlah;
+  const info = document.createElement('p');
+  info.className = 'note-body';
+  info.textContent = catatan.tanggal + ' · ' + catatan.jenis;
+  text.append(title, info);
+  li.append(text);
+  return li;
 }
 
 let statusTimer;
@@ -121,59 +160,64 @@ function showError(context, err) {
   showStatus(context + ' ' + err.message, 'error');
 }
 
-function showTitleError(show) {
-  el.titleError.hidden = !show;
-  el.title.setAttribute('aria-invalid', String(show));
+// Pesan salah di bawah isian formulir. Pesan kosong = sembunyikan.
+function showFieldError(p, input, message) {
+  p.textContent = message;
+  p.hidden = message === '';
+  input.setAttribute('aria-invalid', String(message !== ''));
 }
 
 // ===== 4. AKSI =====
-function saveForm() {
-  const data = { title: el.title.value.trim(), body: el.body.value.trim() };
-  if (data.title === '') {
-    showTitleError(true);
-    el.title.focus();
+// FW1: catat stok masuk atau keluar
+function saveStok() {
+  const kodeBarang = el.stokKode.value;
+  const jenis = el.stokJenis.value;
+  const jumlah = keAngka(el.stokJumlah.value);
+  const barang = state.barang.find((b) => b.kodeBarang === kodeBarang) || null;
+
+  const hasil = catatStok(barang, jenis, jumlah); // pemeriksaan dan hitungan ada di stok.js
+  if (!hasil.ok) {
+    showFieldError(el.stokError, el.stokJumlah, hasil.pesan);
+    el.stokJumlah.focus();
     return;
   }
-  showTitleError(false);
-  if (state.editingId === null) {
-    db.create(COLLECTION, data);
-    showStatus('Catatan tersimpan.', 'success');
-  } else {
-    db.update(COLLECTION, state.editingId, data);
-    showStatus('Perubahan tersimpan.', 'success');
+  showFieldError(el.stokError, el.stokJumlah, '');
+
+  db.update(BARANG, barang.id, { stok: hasil.stokBaru });
+  db.create(RIWAYAT, { kodeBarang: kodeBarang, jenis: jenis, jumlah: jumlah, tanggal: hariIni() });
+
+  el.stokForm.reset();
+  loadData();
+  render();
+  showStatus('Stok ' + barang.nama + ' sekarang ' + hasil.stokBaru + '.', 'success');
+}
+
+function saveBarang() {
+  const hasil = cekBarangBaru({
+    kodeBarang: el.barangKode.value,
+    nama: el.barangNama.value,
+    stok: el.barangStok.value,
+    batasMinimum: el.barangBatas.value,
+  }, state.barang);
+  if (!hasil.ok) {
+    showFieldError(el.barangError, el.barangKode, hasil.pesan);
+    el.barangKode.focus();
+    return;
   }
-  resetForm();
-  loadNotes();
+  showFieldError(el.barangError, el.barangKode, '');
+
+  db.create(BARANG, hasil.barang);
+  el.barangForm.reset();
+  loadData();
   render();
+  showStatus('Barang ' + hasil.barang.nama + ' ditambahkan.', 'success');
 }
 
-function startEdit(id) {
-  const found = db.get(COLLECTION, id);
-  if (!found) return;
-  const note = toNote(found);
-  state.editingId = id;
-  el.title.value = note.title;
-  el.body.value = note.body;
-  showTitleError(false);
-  render();
-  el.title.focus();
-}
-
-function resetForm() {
-  state.editingId = null;
-  el.form.reset();
-  showTitleError(false);
-}
-
-function deleteNote(id) {
-  const found = db.get(COLLECTION, id);
-  if (!found || !confirm('Hapus catatan "' + titleOf(toNote(found)) + '"?')) return;
-  db.remove(COLLECTION, id);
-  if (state.editingId === id) resetForm();
-  loadNotes();
-  render();
-  el.listTitle.focus(); // tombol yang diklik sudah hilang, fokus pindah ke judul daftar
-  showStatus('Catatan dihapus.', 'success');
+function resetForms() {
+  el.stokForm.reset();
+  el.barangForm.reset();
+  showFieldError(el.stokError, el.stokJumlah, '');
+  showFieldError(el.barangError, el.barangKode, '');
 }
 
 function readImportFile(file) {
@@ -185,10 +229,10 @@ function readImportFile(file) {
       showError('Impor dibatalkan.', err); // data lama tetap utuh
       return;
     }
-    resetForm();
-    loadNotes();
+    resetForms();
+    loadData();
     render();
-    showStatus('Impor berhasil: ' + state.notes.length + ' catatan.', 'success');
+    showStatus('Impor berhasil: ' + state.barang.length + ' barang.', 'success');
   };
   reader.onerror = () => showError('Impor dibatalkan.', new Error('File tidak bisa dibaca.'));
   reader.readAsText(file);
@@ -209,7 +253,7 @@ async function fetchSampleText() {
 }
 
 async function resetSample() {
-  if (!confirm('Semua catatan diganti dengan data contoh. Lanjutkan?')) return;
+  if (!confirm('Semua data diganti dengan data contoh. Lanjutkan?')) return;
   const text = await fetchSampleText();
   if (text === null) {
     showStatus('Data contoh hanya bisa dimuat lewat server lokal atau situs online, bukan file://.', 'error');
@@ -221,8 +265,8 @@ async function resetSample() {
     showError('Data contoh tidak dimuat.', err);
     return;
   }
-  resetForm();
-  loadNotes();
+  resetForms();
+  loadData();
   render();
   showStatus('Data contoh dimuat ulang.', 'success');
 }
@@ -239,16 +283,13 @@ function safely(action) {
 }
 
 // ===== 5. EVENTS =====
-el.form.addEventListener('submit', (event) => {
+el.stokForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  safely(saveForm)();
+  safely(saveStok)();
 });
-el.title.addEventListener('input', () => {
-  if (el.title.value.trim() !== '') showTitleError(false);
-});
-el.cancel.addEventListener('click', () => {
-  resetForm();
-  render();
+el.barangForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  safely(saveBarang)();
 });
 el.exportBtn.addEventListener('click', safely(() => {
   db.downloadJSON(db.prefix + '-data.json');
@@ -258,29 +299,24 @@ el.importBtn.addEventListener('click', () => el.fileInput.click());
 el.fileInput.addEventListener('change', () => {
   const file = el.fileInput.files[0];
   el.fileInput.value = ''; // supaya file yang sama bisa dipilih lagi
-  if (file && confirm('Impor akan mengganti semua catatan dengan isi file. Lanjutkan?')) {
+  if (file && confirm('Impor akan mengganti semua data dengan isi file. Lanjutkan?')) {
     readImportFile(file);
   }
 });
 el.resetBtn.addEventListener('click', resetSample);
 
 // ===== FITUR KAMU =====
-// Tambahkan fitur wajib kasusmu di sini dengan pola yang sama:
-//   1. tambah koleksi baru, misalnya db.create('order', { ... })
-//   2. tulis fungsi render untuk menampilkannya
-//   3. pasang event pada tombol atau formulirnya
-// Pisahkan perhitungan (total harga, antrean, stok) ke fungsi biasa tanpa DOM
-// supaya mudah diuji dan dijelaskan saat tanya jawab.
+// FW2 (peringatan stok di bawah batas minimum) ditambahkan di sini pada langkah berikutnya.
 
 // ===== 6. MULAI =====
 async function start() {
-  loadNotes();
+  loadData();
   render();
   const text = await fetchSampleText();
   if (text === null) return; // file:// atau sample.json tidak ada: lanjut tanpa data contoh
   try {
     if (db.seedOnce(CTStorage.parseJSON(text))) { // hanya pada kunjungan pertama
-      loadNotes();
+      loadData();
       render();
     }
   } catch (err) {
