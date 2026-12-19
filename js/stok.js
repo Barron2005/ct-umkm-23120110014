@@ -47,5 +47,30 @@ function cekBarangBaru(input, daftarBarang) {
   return { ok: true, barang: { kodeBarang: kodeBarang, nama: nama, stok: stok, batasMinimum: batasMinimum } };
 }
 
+// FW2: mencari barang yang stoknya habis atau di bawah batas minimum.
+// Tidak mengubah data. Hasil: { ok: true, peringatan: [...] } atau { ok: false, pesan }.
+// habis = stok 0. menipis = stok lebih kecil dari batasMinimum (sama dengan batas belum menipis).
+function cekPeringatan(daftarBarang) {
+  const peringatan = [];
+  for (const barang of daftarBarang) {
+    if (!Number.isInteger(barang.batasMinimum) || barang.batasMinimum < 0) {
+      return { ok: false, pesan: 'Batas minimum barang ' + barang.kodeBarang + ' belum diatur atau negatif.' };
+    }
+    let tingkat = null;
+    if (barang.stok === 0) tingkat = 'habis';
+    else if (barang.stok < barang.batasMinimum) tingkat = 'menipis';
+    if (tingkat !== null) {
+      peringatan.push({
+        kodeBarang: barang.kodeBarang,
+        nama: barang.nama,
+        stok: barang.stok,
+        batasMinimum: barang.batasMinimum,
+        tingkat: tingkat,
+      });
+    }
+  }
+  return { ok: true, peringatan: peringatan };
+}
+
 // Di browser, fungsi di atas langsung dipakai app.js. Di Node, diambil lewat require().
-if (typeof module !== 'undefined') module.exports = { keAngka, catatStok, cekBarangBaru };
+if (typeof module !== 'undefined') module.exports = { keAngka, catatStok, cekBarangBaru, cekPeringatan };
