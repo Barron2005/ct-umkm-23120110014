@@ -30,6 +30,10 @@ const el = {
   barangStok: document.getElementById('barang-stok'),
   barangBatas: document.getElementById('barang-batas'),
   barangError: document.getElementById('barang-error'),
+  peringatanList: document.getElementById('peringatan-list'),
+  peringatanCount: document.getElementById('peringatan-count'),
+  peringatanEmpty: document.getElementById('peringatan-empty'),
+  peringatanError: document.getElementById('peringatan-error'),
   barangList: document.getElementById('barang-list'),
   barangCount: document.getElementById('barang-count'),
   barangEmpty: document.getElementById('barang-empty'),
@@ -77,9 +81,41 @@ function hariIni() {
 
 // ===== 3. RENDER =====
 function render() {
+  renderPeringatan();
   renderBarang();
   renderPilihanBarang();
   renderRiwayat();
+}
+
+// FW2: peringatan stok habis atau menipis (perhitungannya ada di cekPeringatan, js/stok.js)
+function renderPeringatan() {
+  const hasil = cekPeringatan(state.barang);
+  el.peringatanError.hidden = hasil.ok;
+  if (!hasil.ok) {
+    el.peringatanError.textContent = hasil.pesan;
+    el.peringatanList.replaceChildren();
+    el.peringatanEmpty.hidden = true;
+    el.peringatanCount.textContent = '';
+    return;
+  }
+  el.peringatanList.replaceChildren(...hasil.peringatan.map(renderItemPeringatan));
+  el.peringatanEmpty.hidden = hasil.peringatan.length > 0;
+  el.peringatanCount.textContent = hasil.peringatan.length + ' barang';
+}
+
+function renderItemPeringatan(item) {
+  const li = document.createElement('li');
+  li.className = 'note is-' + item.tingkat;
+  const text = document.createElement('div');
+  const title = document.createElement('h3');
+  title.className = 'note-title';
+  title.textContent = item.nama + ' (' + item.kodeBarang + ') - ' + (item.tingkat === 'habis' ? 'HABIS' : 'Menipis');
+  const info = document.createElement('p');
+  info.className = 'note-body';
+  info.textContent = 'Stok: ' + item.stok + ' · Batas minimum: ' + item.batasMinimum;
+  text.append(title, info);
+  li.append(text);
+  return li;
 }
 
 // textContent (bukan innerHTML) supaya isi data tidak dijalankan sebagai HTML

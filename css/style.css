@@ -228,6 +228,8 @@ input[type="text"][aria-invalid="true"], input[type="number"][aria-invalid="true
   font-size: var(--text-sm);
 }
 
+.note.is-habis .note-title { color: var(--color-danger); }
+
 .empty {
   margin-top: var(--space-3);
   padding: var(--space-5) var(--space-4);

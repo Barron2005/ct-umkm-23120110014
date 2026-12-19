@@ -83,6 +83,17 @@
 
     <!-- Kolom kanan: daftar dan cadangan -->
     <div class="col">
+      <!-- FW2: peringatan stok di bawah batas minimum -->
+      <section class="panel" aria-labelledby="peringatan-title">
+        <div class="panel-head">
+          <h2 id="peringatan-title" class="panel-title">Peringatan stok</h2>
+          <span id="peringatan-count" class="count"></span>
+        </div>
+        <p id="peringatan-error" class="field-error" role="alert" hidden></p>
+        <ul id="peringatan-list" class="note-list"></ul>
+        <p id="peringatan-empty" class="empty" hidden>Semua stok aman.</p>
+      </section>
+
       <!-- Daftar barang dan stoknya -->
       <section class="panel" aria-labelledby="barang-list-title">
         <div class="panel-head">
