@@ -47,8 +47,8 @@ Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (mi
 | | |
 |---|---|
 | Aplikasi live (Netlify) | `https://ct-umkm-23120110014.netlify.app` |
-| Video demo (maksimal 3 menit) | `<isi saat PAS−1: link YouTube unlisted atau Google Drive>` |
-| Timestamp video per FW | `<isi saat PAS−1: menit:detik saat setiap FW mulai tampil, misalnya FW1 0:10, FW2 0:45, FW3 1:30, Bonus 2:20>` |
+| Video demo (maksimal 3 menit) | `https://youtu.be/OBySSkvNySc?si=5gJvPUmCqufnwL-1` |
+| Timestamp video per FW | ` FW1 0:05, FW2 1:45` |
 | Rilis PTS | tag `v-pts` di menu **Releases** repo ini |
 | Rilis PAS | tag `v-pas` di menu **Releases** repo ini |
 
