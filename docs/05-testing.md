@@ -55,14 +55,18 @@ Cek minimum: 6 kasus uji; 3 kasus tepi (U02, U03, U04); FW1 diuji di U01 dan U06
 
 Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
 
-**Lingkungan uji:** link live `<isi>` · perangkat dan browser `<isi>` · versi commit `<isi>`
+**Lingkungan uji:** link live `https://ct-umkm-23120110014.netlify.app` · perangkat dan browser `laptop ASUS Windows, browser Chrome ` · versi commit `701dc77` · data awal: tombol "Kembalikan data contoh" (MGR1L stok 0 batas 6, GLA05 stok 6 batas 6, KPS01 stok 4 batas 5), diklik sebelum tiap kasus
 
 | ID | Fitur | Langkah/Input | Hasil yang diharapkan | Hasil aktual | Lulus/Gagal | Tindak lanjut |
 |---|---|---|---|---|---|---|
-| U01 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U02 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U03 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U04 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U05 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| U01 | FW1 | Catat stok: barang MGR1L Minyak goreng 1L, jenis Masuk, jumlah 3, klik Catat stok. | Stok Minyak goreng 1L jadi 3. Riwayat stok bertambah satu baris "+3 · masuk" bertanggal hari ini. | `Stok Minyak goreng 1L jadi 3, muncul pesan hijau "Stok Minyak goreng 1L sekarang 3." Riwayat bertambah satu baris "Minyak goreng 1L: +3" dengan tanggal hari ini dan keterangan masuk. Di Peringatan stok, Minyak goreng berubah dari HABIS menjadi Menipis.` | `Lulus` | 
+| U02 | FW1 | Barang GLA05 Gula pasir, jenis Keluar, jumlah 2. | Stok Gula pasir jadi 4. Riwayat bertambah satu baris "-2 · keluar". | `Stok Gula pasir jadi 4 (pesan "Stok Gula pasir kemasan kecil sekarang 4."). Riwayat bertambah satu baris "Gula pasir kemasan kecil: -2", keterangan keluar. Gula pasir muncul di Peringatan stok sebagai Menipis.` | `Lulus` |
+| U03 | FW1 (tepi) | Barang GLA05 Gula pasir (stok 6), jenis Keluar, jumlah 99. | Pesan "Stok tidak cukup, tersisa 6." Stok tetap 6. Riwayat tidak bertambah. | `Muncul pesan merah "Stok tidak cukup, tersisa 6." Stok Gula pasir tetap 6. Riwayat tidak bertambah.` | `Lulus` |
+| U04 | FW1 (tepi) | Barang KPS01 Kopi sachet, jenis Masuk, jumlah 0. | Pesan "Jumlah harus bilangan bulat minimal 1." Stok tetap 4. Riwayat tidak bertambah. | `Muncul pesan merah "Jumlah harus bilangan bulat minimal 1." Stok Kopi sachet tetap 4. Riwayat tidak bertambah.` | `Lulus` | 
+| U05 | FW1 (tepi) | Barang KPS01 Kopi sachet (stok 4), jenis Keluar, jumlah 4. | Diterima, stok jadi 0. Peringatan stok menampilkan Kopi sachet berstatus HABIS. | `Diterima, stok Kopi sachet jadi 0 (pesan "Stok Kopi sachet sekarang 0."). Di Peringatan stok, Kopi sachet berstatus HABIS.` | `Lulus` | 
+| U06 | FW2 (tepi) | Klik Kembalikan data contoh, lalu lihat panel Peringatan stok. | Dua barang: Minyak goreng 1L HABIS (stok 0, batas 6) dan Kopi sachet Menipis (stok 4, batas 5). Gula pasir (stok 6, batas 6) tidak muncul. | `Panel Peringatan stok menampilkan 2 barang: Minyak goreng 1L (MGR1L) HABIS dengan stok 0 batas 6, dan Kopi sachet (KPS01) Menipis dengan stok 4 batas 5. Gula pasir (stok 6, batas 6) tidak muncul.` | `Lulus` | 
+| U07 | FW2 | Catat Masuk 6 untuk Minyak goreng 1L, lalu Masuk 1 untuk Kopi sachet. | Panel Peringatan stok menampilkan "Semua stok aman." | `Setelah Masuk 6 untuk Minyak goreng 1L dan Masuk 1 untuk Kopi sachet, panel Peringatan stok menampilkan "Semua stok aman." (0 barang). Daftar barang: Minyak goreng 6 dari batas 6, Gula pasir 6 dari 6, Kopi sachet 5 dari 5.` | `Lulus` | 
+| U08 | FW1 | Catat Masuk 3 untuk Minyak goreng 1L. Muat ulang halaman, lalu tutup dan buka lagi browser. | Stok Minyak goreng 1L tetap 3 dan baris riwayatnya masih ada. | `Setelah Masuk 3, muat ulang halaman, lalu tutup dan buka lagi browser, stok Minyak goreng 1L tetap 3 dan baris riwayatnya masih ada.` | `Lulus` | 
+| U09 | FW1 dan FW2 (otomatis) | Di terminal VS Code: `node tests/stok.test.js` | Muncul "Semua tes lulus." | `Terminal menampilkan "Semua tes lulus."` | `Lulus` | 
 
 Kolom Tindak lanjut boleh kosong hanya untuk kasus yang Lulus.
