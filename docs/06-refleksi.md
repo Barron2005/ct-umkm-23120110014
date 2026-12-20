@@ -65,23 +65,23 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | ID | Bagian blueprint | Rencana (PTS) | Realisasi (PAS) | Mengapa berubah | Bukti |
 |---|---|---|---|---|---|
-| G1 | `<isi: file dan bagian>` | `<isi>` | `<isi>` | `<isi: kejadian nyata>` | `<isi: commit, kasus uji, atau entri journal>` |
-| G2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| G3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| G1 | `03` 5.2, kunci `BARANG.kodeBarang` dan `CATATAN_STOK.idCatatan` | `kodeBarang` dan `idCatatan` menjadi kunci (PK) | Setiap data diberi `id` otomatis oleh storage. `kodeBarang` tetap kode unik yang dijaga oleh `cekBarangBaru`, dan `idCatatan` diwujudkan sebagai `id`. | `storage.js` mewajibkan setiap data punya `id` teks dan membuatnya sendiri saat `create`, jadi kunci tidak bisa dipilih sendiri. | commit `ISI_HASH_1`, `tests/stok.test.js` (kode kembar ditolak) |
+| G2 | `04` FW1 `CATAT_STOK`, alur setelah stok berubah | Satu prosedur menerima `kodeBarang`, `jenis`, `jumlah`, `tanggal`, menyimpan, lalu memanggil `CEK_PERINGATAN` | `catatStok(barang, jenis, jumlah)` hanya memeriksa dan menghitung `stokBaru`. Penyimpanan dan tanggal ada di `saveStok`, dan `renderPeringatan` dipanggil lewat `render()`. | Supaya perhitungan bisa diuji tanpa browser dan tanpa mengubah data. Panel peringatan juga ikut diperbarui saat impor dan saat data contoh dikembalikan, bukan hanya saat catat stok. | commit `ISI_HASH_2`, U09 |
+| G3 | `04`, daftar fitur FW1 dan FW2 | Barang sudah ada sebagai data awal, tidak ada langkah menambah barang | Ditambah formulir "Tambah barang" (`cekBarangBaru`) | Kasus K1 menolak kode barang yang tidak ada, sehingga barang baru di luar data contoh tidak bisa dicatat stoknya. | commit `ISI_HASH_3`, `tests/stok.test.js` |
 
 ### 5.2 Yang saya pelajari
 
-1. **`<isi: pilar>` (`<isi: G atau U>`):** `<isi>`
-2. **`<isi: pilar>` (`<isi: G atau U>`):** `<isi>`
+1. **Abstraction (G1):** kunci di model data harus mengikuti cara penyimpanan yang dipakai. Kode barang yang bermakna untuk warung (`MGR1L`) dan penanda internal (`id`) adalah dua hal berbeda, jadi keunikan kode barang harus dijaga sendiri oleh aturan di kode (`cekBarangBaru`) dan dibuktikan dengan tes kode kembar.
+2. **Algorithm Design (G2, U09):** memisahkan perhitungan dari penyimpanan dan tampilan membuat `catatStok` dan `cekPeringatan` bisa diuji langsung di Node tanpa browser (U09), dan kasus tepi di `04` seperti stok tepat habis dan batas negatif bisa diperiksa satu per satu.
 
 ### 5.3 Yang AI salah
 
 | Entri | Apa salahnya | Bagaimana saya tahu |
 |---|---|---|
-| `<isi: J..>` | `<isi>` | `<isi>` |
-| `<isi: J..>` | `<isi>` | `<isi>` |
+| J02 | Daftar pertanyaan wawancara dari AI memakai pilihan jawaban dan frasa abstrak, sehingga narasumber bingung atau menjawab dengan pendapat umum pada 7 dari 22 pertanyaan. | Dari catatan wawancara saya sendiri: pada pertanyaan itu saya harus memberi contoh, dan jawaban sesudahnya mengulang isi contoh. |
+| J03 | AI menyarankan kutipan N2 dan N3 dari Jawaban 7, padahal jawaban itu muncul setelah saya memberi contoh, jadi terpancing. | Saya mengecek catatan wawancara: Jawaban 7 didahului baris "Pewawancara membantu dengan contoh". Kutipan saya ganti dengan kalimat dari Jawaban 4 yang menceritakan kejadian. |
 
 ### 5.4 Kalau mengulang
 
-1. `<isi: hal yang khas kasusmu>`
-2. `<isi: hal yang khas kasusmu>`
+1. Menanyakan ke N1 (pemilik warung Madura) berapa kemasan minyak goreng 1L, gula pasir kecil, dan kopi sachet yang biasanya terjual per minggu, supaya `batasMinimum` MGR1L, GLA05, dan KPS01 punya dasar dari lapangan. Angka 6, 6, dan 5 di data contoh saya tentukan sendiri, bukan dari wawancara.
+2. Memasukkan langkah "Tambah barang" ke `04` sejak PTS, karena FW1 menolak kode barang yang tidak ada (K1) dan tanpa langkah itu warung tidak bisa mencatat barang baru. Saya baru menyadarinya saat membangun aplikasi (G3).
