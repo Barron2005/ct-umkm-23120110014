@@ -146,8 +146,8 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `3` | `J01, J02, J03` | `Evaluation, Pattern Recognition` |
-| PAS | `0` | `-` |`-`|
+| PTS | 3 | J01, J02, J03 | Evaluation, Pattern Recognition |
+| PAS | 3 | J04, J05 | Evaluation, Decomposition, Algorithm Design |
 ### Fase PTS
 
 #### J01 · `Peran narasumber untuk warung Madura`
@@ -180,7 +180,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 **Ringkasan jawaban AI:** `AI memberi kalimat pembuka untuk minta izin, 8 pertanyaan untuk pemilik dan 7 untuk pelanggan, semuanya tentang kejadian yang sudah terjadi, serta tips pertanyaan lanjutan. Beberapa pertanyaan menawarkan pilihan jawaban ("menunggu, ganti barang, atau beli di tempat lain"; "di buku, diingat, atau dicek langsung di rak"), dan satu memakai frasa abstrak ("habis tanpa Bapak/Ibu sadari").`
 
-**Penilaian saya:** `Pas`
+**Penilaian saya:** `kurang`
 
 **Koreksi & alasan:** `Di lapangan, pertanyaan yang abstrak atau berpilihan membuat narasumber bingung atau menjawab dengan pendapat umum. Dari catatan wawancara saya (Sesi Wawancara), narasumber bingung atau ragu pada 7 dari 22 pertanyaan (N1: 3 dari 8, N2: 2 dari 7, N3: 2 dari 7), dan menjawab dengan pendapat umum pada 3 pertanyaan lain (satu per narasumber). Pada ketujuh pertanyaan itu saya harus memberi contoh jawaban. Jawaban yang muncul setelah contoh saya mengulang isi contoh itu (N2 dan N3 pada pertanyaan perubahan kebiasaan belanja), padahal `docs/01` bagian 2.1 meminta pertanyaan tentang kejadian nyata tanpa memancing. Koreksi: jawaban yang dipicu contoh tidak saya pakai sebagai kutipan atau dasar pola. Yang dipakai hanya jawaban tentang kejadian yang diceritakan sendiri oleh narasumber. Dipakai di `docs/01-data-lapangan.md` (kutipan N1, N2, N3; commit 422c1eb) dan `docs/03-pattern-abstraction.md` (pola P1 sampai P3 dihitung dari kejadian). Untuk wawancara berikutnya, pertanyaan dibuat terbuka tanpa pilihan, misalnya "Ceritakan kejadian terakhir dari awal."`
 
@@ -198,12 +198,66 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 **Ringkasan jawaban AI:** `AI membenarkan bahwa kutipan harus satu jawaban dan persis ucapan narasumber, lalu menyarankan kutipan N1 dari Jawaban 4 serta N2 dan N3 dari Jawaban 7. Setelah saya mengirim isi `docs/01`, AI menarik saran untuk N2 dan N3.`
 
-**Penilaian saya:** `Pas`
+**Penilaian saya:** `kurang`
 
 **Koreksi & alasan:** `Jawaban 7 N2 dan N3 muncul setelah saya memberi contoh jawaban ("mampir ke minimarket dulu", "beli di tukang sayur"), dan isinya mengulang contoh itu, padahal `docs/01` bagian 2.1 meminta kejadian nyata, bukan jawaban yang dipancing. Pemeriksaan: di catatan wawancara, Jawaban 7 N2 dan N3 didahului baris "Pewawancara membantu dengan contoh". Kutipan yang dipakai adalah kalimat yang menceritakan kejadian, yaitu N2 dari Jawaban 4 ("Akhirnya malam itu saya nggak jadi beli apa-apa di sini, ...") dan N3 dari Jawaban 4 ("Ya udah Ibu nggak jadi beli apa-apa di sini, ..."). Kedua kalimat itu persis sama dengan tulisan di catatan wawancara. Dipakai di `docs/01-data-lapangan.md` bagian 5.3A, commit 422c1eb.`
 
 **Pilar CT:** `Evaluation`
 
 ### Fase PAS
+
+#### J04 · Folder tes untuk FW1
+
+**Tanggal:** 19 Desember 2026, minggu 14 sampai 20 Desember (setelah rilis v-pts, 11 Desember)
+
+**Tujuan:** Mendapatkan fungsi `catatStok` untuk FW1 beserta tes otomatisnya dan cara menjalankannya.
+
+**Prompt:**
+
+> (tool AI: Claude) ini storage.js nya [lampiran: isi `js/storage.js`]
+
+**Ringkasan jawaban AI:** AI menulis `js/stok.js`, `js/app.js`, `data/sample.json`, dan `stok.test.js`. AI menyuruh menaruh file tes di folder `tes/` dan menjalankannya dengan `node tes/stok.test.js`.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Folder di repo saya bernama `tests` (sudah berisi `storage.test.js`), bukan `tes`. Jalur `tes/stok.test.js` tidak ditemukan (galat `MODULE_NOT_FOUND`). Pemeriksaan: panel Explorer VS Code menunjukkan folder `tests`, dan `node tests/stok.test.js` menghasilkan "Semua tes lulus." Koreksi dipakai di `tests/stok.test.js` (commit Tambah fungsi catatStok dan tes FW1) dan baris U09 di `docs/05-testing.md`.
+
+**Pilar CT:** Evaluation
+
+#### J05 · Tata letak halaman bertumpuk
+
+**Tanggal:** 19 Desember 2026, minggu 14 sampai 20 Desember (setelah rilis v-pts, 11 Desember)
+
+**Tujuan:** Mengganti isi `index.html` dari aplikasi catatan contoh menjadi halaman stok (formulir catat stok, tambah barang, daftar, dan riwayat).
+
+**Prompt:**
+
+> (tool AI: Claude) ini untuk index.html [lampiran: isi `index.html`]
+
+**Ringkasan jawaban AI:** AI memberi blok `<main>` baru dengan dua panel berkelas `area-form` dan dua panel berkelas `area-list`. AI sempat menyebut tata letak bisa bermasalah, tetapi tidak memperbaiki CSS-nya.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Di browser, panel Riwayat stok menimpa Daftar barang, dan formulir Catat stok tertutup oleh Tambah barang (screenshot Live Server, 19 Desember). Penyebabnya: di `css/style.css` setiap kelas `area-*` dipetakan ke satu kotak grid, sehingga dua panel berkelas sama menempati kotak yang sama. Koreksi: halaman dipecah menjadi dua kolom `.col` (kiri formulir, kanan peringatan, daftar, riwayat, dan cadangan data), aturan `grid-area` dihapus, dan selektor input diperluas ke `input[type="number"]` dan `select`. Pemeriksaan: setelah dimuat ulang semua panel tampil tanpa menumpuk, dan hasil yang sama terlihat di link live Netlify. Dipakai di `index.html` dan `css/style.css`, commit Pasang FW1 catat stok di halaman.
+
+**Pilar CT:** Decomposition
+
+#### J06 · Fungsi cekPeringatan untuk FW2
+
+**Tanggal:** 19 Desember 2026, minggu 14 sampai 20 Desember (setelah rilis v-pts, 11 Desember)
+
+**Tujuan:** Mendapatkan fungsi `cekPeringatan` untuk FW2 dan panel Peringatan stok.
+
+**Prompt:**
+
+> (tool AI: Claude) oke pak gas
+
+**Ringkasan jawaban AI:** AI menulis `cekPeringatan` di `js/stok.js`: stok 0 berstatus habis, stok di bawah `batasMinimum` berstatus menipis, `batasMinimum` kosong atau negatif memberi galat, dan daftar kosong berarti aman. AI juga menulis tesnya dan panel Peringatan stok di halaman.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Saya memeriksa sebelum menilai. `node tests/stok.test.js` menghasilkan "Semua tes lulus." dengan data uji tangan `docs/04` (MGR1L stok 0 batas 6, GLA05 stok 6 batas 6, KPS01 stok 4 batas 5): hanya MGR1L (habis) dan KPS01 (menipis) yang muncul, GLA05 tidak. Di link live, U06 dan U07 di `docs/05-testing.md` lulus. Kasus tepi K5 sampai K8 di `docs/04` saya cocokkan dengan perilaku fungsi dan tidak ada selisih. Dipakai di `js/stok.js` dan `tests/stok.test.js` (commit Tambah cekPeringatan untuk FW2 dan tesnya).
+
+**Pilar CT:** Algorithm Design
 
 Entri setelah rilis `v-pts` ditulis di sini, dengan format yang sama.
