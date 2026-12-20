@@ -207,12 +207,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `Claude (Anthropic)` |
-| Saya pakai untuk | `Memandu langkah pengerjaan repo (Git, GitHub, VS Code), menyusun daftar pertanyaan wawancara, menyusun draf pohon masalah, pola dan model data, serta flowchart dan pseudocode, mengecek sintaks Mermaid, dan merapikan prompt journal` |
-| Tidak saya pakai untuk | ` Mengarang jawaban narasumber atau data lapangan. Wawancara saya lakukan sendiri di warung dengan 3 narasumber, dan semua kutipan persis ucapan mereka dari catatan wawancara` |
-| Jumlah entri journal / kesalahan AI ditemukan | `6 entri / 3 kesalahan` |
+| Tool AI yang saya pakai | Claude (Anthropic) |
+| Saya pakai untuk | Memandu langkah pengerjaan repo (Git, GitHub, VS Code, Netlify), menyusun daftar pertanyaan wawancara, menyusun draf pohon masalah, pola dan model data, serta flowchart dan pseudocode, menulis draf kode FW1 dan FW2 (`catatStok`, `cekPeringatan`) beserta tesnya, menyusun tampilan HTML dan CSS, mengecek sintaks Mermaid, dan merapikan prompt journal |
+| Tidak saya pakai untuk | Mengarang jawaban narasumber atau data lapangan. Wawancara saya lakukan sendiri di warung dengan 3 narasumber, dan semua kutipan persis ucapan mereka dari catatan wawancara |
+| Jumlah entri journal / kesalahan AI ditemukan | 6 entri / 5 kesalahan |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: Saya memahami isi repo ini, termasuk alur FW1 dan FW2 serta model datanya, dan bisa menjelaskannya tanpa bantuan AI. Hasil AI yang tidak cocok dengan data wawancara atau hasil uji saya periksa dan koreksi sendiri, dan semuanya tercatat di prompt journal.
 
 ## 12. Privasi
 
